@@ -7,15 +7,12 @@ use Illuminate\Support\Facades\Auth;
 
 class AuthController extends Controller
 {
+    private const GGCAST_LANDING_PATH = '/ggcast/index.html';
+
     public function showLogin()
     {
         if (auth()->check()) {
-            $role = auth()->user()->role;
-            return match ($role) {
-                'admin', 'staff' => redirect()->route('book.index'),
-                'student', 'faculty' => redirect()->route('landing'),
-                default => redirect()->route('login')->with('error', 'Unauthorized role.'),
-            };
+            return redirect(self::GGCAST_LANDING_PATH);
         }
         return view('auth.login');
     }
@@ -30,13 +27,7 @@ class AuthController extends Controller
         if (Auth::attempt($credentials)) {
             $request->session()->regenerate();
 
-            $user = Auth::user();
-
-            return match ($user->role) {
-                'admin', 'staff' => redirect()->intended(route('book.index')),
-                'student', 'faculty' => redirect()->intended('landing'),
-                default => redirect()->route('login')->with('error', 'Unauthorized role.'),
-            };
+            return redirect(self::GGCAST_LANDING_PATH);
         }
 
         return back()->withErrors([
