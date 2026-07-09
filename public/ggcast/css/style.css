@@ -150,8 +150,8 @@ nav a:hover {
     position: absolute;
     inset: 0;
     background:
-        linear-gradient(90deg, rgba(30, 58, 138, 0.18), rgba(15, 23, 42, 0.16)),
-        rgba(15, 23, 42, 0.08);
+        linear-gradient(90deg, rgba(15, 23, 42, 0.62), rgba(30, 58, 138, 0.5)),
+        rgba(15, 23, 42, 0.36);
     z-index: 1;
     pointer-events: none;
 }
@@ -169,13 +169,13 @@ nav a:hover {
 .opac-search-card {
     width: min(100%, 560px);
     margin: 0 20px;
-    padding: 0;
-    border: 0;
-    border-radius: 0;
-    background: transparent;
-    box-shadow: none;
-    backdrop-filter: none;
-    -webkit-backdrop-filter: none;
+    padding: 28px;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 8px;
+    background: rgba(15, 23, 42, 0.07);
+    box-shadow: 0 12px 28px rgba(15, 23, 42, 0.1);
+    backdrop-filter: blur(3px);
+    -webkit-backdrop-filter: blur(3px);
     color: #fff;
     text-align: center;
     position: relative;
@@ -651,7 +651,7 @@ footer {
     }
 
     .opac-search-card {
-        padding: 0;
+        padding: 22px 16px;
     }
 
     .hero .opac-search-kicker {
