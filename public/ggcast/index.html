@@ -25,12 +25,13 @@
     </header>
 
     <main>
-        <section class="hero" id="home" style="background-image: url('assets/images/hero-banner.png');">
+        <section class="hero" id="home" style="background-image: url('assets/images/ggcastschool.png');">
             <div class="opac-search-card">
-               
+                <h1 id="opac-search-title">Search the GGCAST Library collection</h1>
                 <p class="opac-search-copy">Find books by title, author, subject, ISBN, or keyword.</p>
                 <form class="opac-search-form" method="GET" action="/opac" role="search" aria-label="Search OPAC">
                     <label class="sr-only" for="opac-search-input">Search the library collection</label>
+                    
                     <input id="opac-search-input" name="search" type="search" placeholder="Enter a book title, author, or keyword" autocomplete="off">
                     <button type="submit">Search OPAC</button>
                 </form>

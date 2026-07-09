@@ -130,34 +130,30 @@ nav a:hover {
 
 /* ======================== HERO SECTION ======================== */
 .hero {
-    background-size: contain;
-    background-position: top center;
+    background-size: cover;
+    background-position: center center;
     background-repeat: no-repeat;
     
 
     width: 100%;
-    aspect-ratio: 1365 / 370; /* adjust using your banner's actual dimensions */
-
-    padding: 0;
-    min-height: 0;
+    min-height: clamp(360px, 38vw, 520px);
 
     position: relative;
     display: flex;
-    align-items: flex-start;
+    align-items: center;
     justify-content: center;
-    padding-top: clamp(42px, 6vw, 72px);
+    padding: 0 20px;
     overflow: hidden;
 }
 .hero::before {
     content: '';
     position: absolute;
-    top: -100px;
-    right: -100px;
-    width: 500px;
-    height: 500px;
-    background: radial-gradient(circle, rgba(34, 197, 94, 0.15) 0%, transparent 70%);
-    border-radius: 50%;
-    filter: blur(80px);
+    inset: 0;
+    background:
+        linear-gradient(90deg, rgba(30, 58, 138, 0.18), rgba(15, 23, 42, 0.16)),
+        rgba(15, 23, 42, 0.08);
+    z-index: 1;
+    pointer-events: none;
 }
 
 .hero-overlay {
@@ -170,30 +166,16 @@ nav a:hover {
     z-index: 1;
 }
 
-.hero::after {
-    content: '';
-    position: absolute;
-    bottom: -50px;
-    left: 0;
-    width: 100%;
-    height: 150px;
-    background: url('data:image/svg+xml,<svg viewBox="0 0 1200 120" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="grad1" x1="0%25" y1="0%25" x2="0%25" y2="100%25"><stop offset="0%25" style="stop-color:rgba(255,255,255,0.4);stop-opacity:1" /><stop offset="100%25" style="stop-color:rgba(255,255,255,0);stop-opacity:1" /></linearGradient></defs><path d="M0,40 Q300,70 600,40 T1200,40 L1200,120 L0,120 Z" fill="url(%23grad1)"/><path d="M0,60 Q300,85 600,60 T1200,60 L1200,120 L0,120 Z" fill="white" opacity="0.3"/></svg>') repeat-x;
-    background-size: 600px 120px;
-    z-index: 2;
-}
-
 .opac-search-card {
     width: min(100%, 560px);
     margin: 0 20px;
-    padding: 18px 22px 20px;
-    border: 1px solid rgba(255, 255, 255, 0.28);
-    border-radius: 8px;
-    background:
-        linear-gradient(135deg, rgba(30, 58, 138, 0.26), rgba(30, 58, 138, 0.14)),
-        rgba(255, 255, 255, 0.04);
-    box-shadow: 0 12px 32px rgba(15, 23, 42, 0.12);
-    backdrop-filter: blur(1.5px) saturate(115%);
-    -webkit-backdrop-filter: blur(1.5px) saturate(115%);
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
     color: #fff;
     text-align: center;
     position: relative;
@@ -632,9 +614,6 @@ footer {
         font-size: 11px;
     }
 
-    .hero .opac-search-card h1 {
-        font-size: 30px;
-    }
 }
 
 @media (max-width: 768px) {
@@ -672,7 +651,7 @@ footer {
     }
 
     .opac-search-card {
-        padding: 18px 18px 20px;
+        padding: 0;
     }
 
     .hero .opac-search-kicker {

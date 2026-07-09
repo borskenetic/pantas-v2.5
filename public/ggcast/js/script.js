@@ -202,6 +202,6 @@ setActiveLink();
 console.log('%c🎓 Welcome to GGCAST Landing Page', 'font-size: 20px; color: #2c5282; font-weight: bold;');
 console.log('Assets folder structure:', {
     logo: 'assets/images/logo.png',
-    heroBanner: 'assets/images/hero-banner.jpg',
+    heroBanner: 'assets/images/ggcastschool.png',
     otherImages: 'assets/images/'
 });
