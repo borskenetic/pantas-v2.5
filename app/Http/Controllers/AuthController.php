@@ -7,12 +7,10 @@ use Illuminate\Support\Facades\Auth;
 
 class AuthController extends Controller
 {
-    private const GGCAST_LANDING_PATH = '/ggcast/index.html';
-
     public function showLogin()
     {
         if (auth()->check()) {
-            return redirect(self::GGCAST_LANDING_PATH);
+            return redirect()->route('book.index');
         }
         return view('auth.login');
     }
@@ -27,7 +25,7 @@ class AuthController extends Controller
         if (Auth::attempt($credentials)) {
             $request->session()->regenerate();
 
-            return redirect(self::GGCAST_LANDING_PATH);
+            return redirect()->route('book.index');
         }
 
         return back()->withErrors([
@@ -40,6 +38,6 @@ class AuthController extends Controller
         Auth::logout();
         $request->session()->invalidate();
         $request->session()->regenerateToken();
-        return redirect()->route('login');
+        return redirect()->route('home');
     }
 }

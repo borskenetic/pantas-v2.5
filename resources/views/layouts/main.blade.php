@@ -114,7 +114,7 @@
                 </div>
             </div>
 
-            <form action="{{ route('logout') }}" method="POST" class="mb-0">
+            <form action="{{ route('logout') }}" method="POST" class="mb-0" onsubmit="this.querySelector('button[type=submit]').disabled = true;">
                 @csrf
                 <button type="submit" id="logout" class="btn5">Logout</button>
             </form>

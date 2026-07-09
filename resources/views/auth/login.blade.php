@@ -21,7 +21,39 @@
             font-size: 17px;
         }
 
+        .back-button {
+            position: fixed;
+            top: 24px;
+            left: 24px;
+            z-index: 10;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 16px;
+            border: 1px solid #d8e4f8;
+            border-radius: 999px;
+            background: #ffffff;
+            color: #0d6efd;
+            font-weight: 600;
+            text-decoration: none;
+            box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+            cursor: pointer;
+        }
+
+        .back-button:hover,
+        .back-button:focus {
+            background: #f5f9ff;
+            color: #0a58ca;
+        }
+
         @media (max-width: 576px) {
+            .back-button {
+                top: 14px;
+                left: 14px;
+                padding: 8px 12px;
+                font-size: 14px;
+            }
+
             .login-title {
                 font-size: 22px;
             }
@@ -42,6 +74,9 @@
     </style>
 </head>
 <body class="bg-light d-flex justify-content-center align-items-center" style="height: 100vh;">
+    <button type="button" class="back-button" onclick="goBackOrHome()">
+        &larr; Back
+    </button>
 
     <div class="card shadow login-card w-100 mx-3" style="max-width: 450px; padding: 3rem;">
         <div class="text-center">
@@ -89,5 +124,15 @@
         </form>
     </div>
 
+    <script>
+        function goBackOrHome() {
+            if (window.history.length > 1) {
+                window.history.back();
+                return;
+            }
+
+            window.location.href = "{{ route('home') }}";
+        }
+    </script>
 </body>
 </html>
